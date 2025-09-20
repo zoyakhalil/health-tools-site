@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Calorie Calculator</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="header">
+  <a class="brand" href="index.html">Health & Daily Life Tools</a>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="sleep-calculator.html">Sleep</a>
+    <a href="water-intake.html">Water</a>
+    <a href="bmi-calculator.html">BMI</a>
+    <a href="calorie-calculator.html">Calories</a>
+    <a href="pregnancy-due-date.html">Pregnancy</a>
+    <a href="age-calculator.html">Age</a>
+  </nav>
+</div>
+<div class="container">
+  <div class="grid">
+    <main class="card">
+      <h1>Calorie Calculator</h1>
+      <p>Estimate daily calorie needs using the Mifflin-St Jeor equation.</p>
+      <label for="cw">Weight (kg)</label><input type="number" id="cw">
+      <label for="ch">Height (cm)</label><input type="number" id="ch">
+      <label for="ca">Age (years)</label><input type="number" id="ca">
+      <label for="cg">Gender</label>
+      <select id="cg"><option value="male">Male</option><option value="female">Female</option></select>
+      <label for="cact">Activity</label>
+      <select id="cact">
+        <option value="1.2">Sedentary</option>
+        <option value="1.375">Light</option>
+        <option value="1.55">Moderate</option>
+        <option value="1.725">Very active</option>
+      </select>
+      <button onclick="calcCal()">Calculate</button>
+      <div id="calRes" class="result" style="display:none"></div>
+      <hr>
+      <h2>Note</h2>
+      <p>These are estimates; consult a professional for personalized advice.</p>
+    </main>
+    <aside class="card">
+      <h2>Other calculators</h2>
+      <div class="tools-list">
+        <a href="bmi-calculator.html">BMI Calculator</a>
+        <a href="water-intake.html">Water Intake</a>
+        <a href="sleep-calculator.html">Sleep Calculator</a>
+        <a href="pregnancy-due-date.html">Pregnancy</a>
+        <a href="age-calculator.html">Age Calculator</a>
+      </div>
+    </aside>
+  </div>
+</div>
+<div class="footer">© 2025 Health & Daily Life Tools • For informational purposes only.</div>
+<script>
+function calcCal(){
+  var w = parseFloat(document.getElementById('cw').value);
+  var h = parseFloat(document.getElementById('ch').value);
+  var a = parseFloat(document.getElementById('ca').value);
+  var g = document.getElementById('cg').value;
+  var act = parseFloat(document.getElementById('cact').value);
+  if(!w||!h||!a){ alert('Enter weight, height and age'); return; }
+  var bmr = g==='male' ? 10*w + 6.25*h - 5*a + 5 : 10*w + 6.25*h - 5*a - 161;
+  var need = Math.round(bmr * act);
+  document.getElementById('calRes').style.display='block';
+  document.getElementById('calRes').innerText = 'Estimated daily calories: ' + need + ' kcal';
+}
+</script>
+</body>
+</html>

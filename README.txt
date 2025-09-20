@@ -1,0 +1,1 @@
+Health & Daily Life Tools static site. Open index.html in a browser.

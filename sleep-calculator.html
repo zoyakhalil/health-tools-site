@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Sleep Calculator</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="header">
+  <a class="brand" href="index.html">Health & Daily Life Tools</a>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="sleep-calculator.html">Sleep</a>
+    <a href="water-intake.html">Water</a>
+    <a href="bmi-calculator.html">BMI</a>
+    <a href="calorie-calculator.html">Calories</a>
+    <a href="pregnancy-due-date.html">Pregnancy</a>
+    <a href="age-calculator.html">Age</a>
+  </nav>
+</div>
+<div class="container">
+  <div class="grid">
+    <main class="card">
+      <h1>Sleep Calculator</h1>
+      <p>Calculate optimal bedtimes based on 90-minute sleep cycles to help you wake up refreshed.</p>
+      <label for="wake">Wake-up time</label>
+      <input type="time" id="wake">
+      <button onclick="calculateSleep()">Calculate</button>
+      <div id="sleepResult" class="result" style="display:none"></div>
+      <hr>
+      <h2>About sleep cycles</h2>
+      <p>Typical sleep cycle length is ~90 minutes. Waking between cycles helps you feel less groggy.</p>
+    </main>
+    <aside class="card">
+      <h2>Other calculators</h2>
+      <div class="tools-list">
+        <a href="bmi-calculator.html">BMI Calculator</a>
+        <a href="water-intake.html">Water Intake</a>
+        <a href="calorie-calculator.html">Calorie Calculator</a>
+        <a href="pregnancy-due-date.html">Pregnancy Calculator</a>
+        <a href="age-calculator.html">Age Calculator</a>
+      </div>
+    </aside>
+  </div>
+</div>
+<div class="footer">© 2025 Health & Daily Life Tools • For informational purposes only.</div>
+<script>
+function pad(n){return n<10?('0'+n):n}
+function calculateSleep(){
+  var wake = document.getElementById('wake').value;
+  if(!wake){ alert('Please choose a wake-up time'); return; }
+  var parts = wake.split(':');
+  var h = parseInt(parts[0]), m = parseInt(parts[1]);
+  var times = [];
+  for(var i=6;i>=1;i--){
+    var d = new Date(); d.setHours(h); d.setMinutes(m); d.setSeconds(0); d.setMilliseconds(0);
+    d.setMinutes(d.getMinutes() - i*90);
+    times.push(pad(d.getHours())+':'+pad(d.getMinutes()));
+  }
+  document.getElementById('sleepResult').style.display='block';
+  document.getElementById('sleepResult').innerText = 'Suggested bedtimes: ' + times.join(' — ');
+}
+</script>
+</body>
+</html>

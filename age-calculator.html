@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Age Calculator</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="header">
+  <a class="brand" href="index.html">Health & Daily Life Tools</a>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="sleep-calculator.html">Sleep</a>
+    <a href="water-intake.html">Water</a>
+    <a href="bmi-calculator.html">BMI</a>
+    <a href="calorie-calculator.html">Calories</a>
+    <a href="pregnancy-due-date.html">Pregnancy</a>
+    <a href="age-calculator.html">Age</a>
+  </nav>
+</div>
+<div class="container">
+  <div class="grid">
+    <main class="card">
+      <h1>Age Calculator</h1>
+      <p>Enter your date of birth to calculate exact age in years, months and days.</p>
+      <label for="dob">Date of birth</label>
+      <input type="date" id="dob">
+      <button onclick="calcAge()">Calculate</button>
+      <div id="ageRes" class="result" style="display:none"></div>
+      <hr>
+      <h2>Why it helps</h2>
+      <p>Quickly see age for forms, legal requirements or fun facts.</p>
+    </main>
+    <aside class="card">
+      <h2>Other calculators</h2>
+      <div class="tools-list">
+        <a href="sleep-calculator.html">Sleep Calculator</a>
+        <a href="bmi-calculator.html">BMI Calculator</a>
+        <a href="water-intake.html">Water Intake</a>
+        <a href="calorie-calculator.html">Calorie Calculator</a>
+        <a href="pregnancy-due-date.html">Pregnancy Calculator</a>
+      </div>
+    </aside>
+  </div>
+</div>
+<div class="footer">© 2025 Health & Daily Life Tools • For informational purposes only.</div>
+<script>
+function calcAge(){
+  var dob = document.getElementById('dob').value;
+  if(!dob){ alert('Choose DOB'); return; }
+  var birth = new Date(dob);
+  var now = new Date();
+  var years = now.getFullYear() - birth.getFullYear();
+  var months = now.getMonth() - birth.getMonth();
+  var days = now.getDate() - birth.getDate();
+  if(days<0){ months -=1; days += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+  if(months<0){ years -=1; months +=12; }
+  document.getElementById('ageRes').style.display='block';
+  document.getElementById('ageRes').innerText = years + ' years, ' + months + ' months, ' + days + ' days';
+}
+</script>
+</body>
+</html>
